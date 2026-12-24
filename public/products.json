@@ -1,0 +1,92 @@
+[
+  {
+    "id": 1,
+    "name": "AI Resume Builder Pro",
+    "description": "Create job-winning resumes tailored to specific roles in minutes with smart keyword suggestions.",
+    "price": 29,
+    "period": "one-time",
+    "tag": "Best Seller",
+    "tagType": "best-seller",
+    "features": [
+      "100+ modern templates",
+      "ATS score optimization",
+      "Instant PDF & DOCX export"
+    ],
+    "icon": "📄"
+  },
+  {
+    "id": 2,
+    "name": "UI/UX Wireframe Kit",
+    "description": "Speed up your product design workflow with ready-to-use responsive components and design tokens.",
+    "price": 49,
+    "period": "one-time",
+    "tag": "Popular",
+    "tagType": "popular",
+    "features": [
+      "500+ Figma & Tailwind blocks",
+      "Dark and light mode styles",
+      "Free lifetime updates"
+    ],
+    "icon": "🎨"
+  },
+  {
+    "id": 3,
+    "name": "Social Content Scheduler",
+    "description": "Plan, schedule, and auto-publish posts across LinkedIn, X, and Instagram from one dashboard.",
+    "price": 15,
+    "period": "monthly",
+    "tag": "Popular",
+    "tagType": "popular",
+    "features": [
+      "Unlimited scheduled posts",
+      "Best-time posting analytics",
+      "Multi-account calendar view"
+    ],
+    "icon": "📅"
+  },
+  {
+    "id": 4,
+    "name": "Code Snippet Vault",
+    "description": "Organize, search, and sync your reusable JavaScript, React, and CSS snippets across devices.",
+    "price": 19,
+    "period": "one-time",
+    "tag": "New",
+    "tagType": "new",
+    "features": [
+      "Syntax highlighting for 40+ languages",
+      "VS Code extension sync",
+      "Offline access and tagging"
+    ],
+    "icon": "💻"
+  },
+  {
+    "id": 5,
+    "name": "Freelance Invoice Tracker",
+    "description": "Send professional client invoices, track pending payments, and manage project expenses effortlessly.",
+    "price": 12,
+    "period": "monthly",
+    "tag": "Best Seller",
+    "tagType": "best-seller",
+    "features": [
+      "Automated payment reminders",
+      "Multi-currency tax calculation",
+      "Client portal & PDF receipts"
+    ],
+    "icon": "🧾"
+  },
+  {
+    "id": 6,
+    "name": "SEO Audit & Keyword Suite",
+    "description": "Uncover ranking opportunities, fix technical site issues, and monitor competitor keywords daily.",
+    "price": 99,
+    "period": "yearly",
+    "tag": "Popular",
+    "tagType": "popular",
+    "features": [
+      "Full technical site crawl",
+      "Backlink & keyword explorer",
+      "Weekly PDF ranking reports"
+    ],
+    "icon": "🔍"
+  }
+]

@@ -1,10 +1,17 @@
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import Navbar from "./Components/NavBar/Navbar";
 import Banner from "./Components/HeroBanner/Banner";
 import Stats from "./Components/Status/Status";
+import Productcart from "./Components/productCard/Productcart";
+
+const fetchProduct = async () => {
+  const res = await fetch("./public/products.json");
+  return res.json();
+};
 
 function App() {
-  const [cardCount, setCardCount] = useState(0);
+  const productPromise = fetchProduct();
+    const [cardCount, setCardCount] = useState(0);
   return (
     <>
       <div>
@@ -14,9 +21,19 @@ function App() {
         <main>
           <Banner></Banner>
           <Stats></Stats>
-          
-        </main>
+          <Suspense
+            fallback={
+              <div className=" mt-5 flex justify-center items-center">
+                <span className="loading loading-bars loading-xl"></span>
+              </div>
+            }
+          >
+            <Productcart productPromise={productPromise}></Productcart>
+          </Suspense>
 
+
+
+        </main>
       </div>
     </>
   );
