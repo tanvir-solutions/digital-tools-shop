@@ -12,6 +12,8 @@ const fetchProduct = async () => {
 function App() {
   const productPromise = fetchProduct();
     const [cardCount, setCardCount] = useState(0);
+    const [newcart,setNewcart] = useState([]);
+    
   return (
     <>
       <div>
@@ -28,7 +30,7 @@ function App() {
               </div>
             }
           >
-            <Productcart productPromise={productPromise}></Productcart>
+            <Productcart productPromise={productPromise} cardCount={cardCount} setCardCount={setCardCount} newcart={newcart} setNewcart={setNewcart}></Productcart>
           </Suspense>
 
 

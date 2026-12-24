@@ -1,32 +1,47 @@
+import {  useState } from "react";
 import Features from "../features/Features";
 
-const Card = ({ product }) => {
-  const { name, badge, price, period, icon, description, features } = product;
+const Card = ({ product, setCardCount,cardCount,newcart,setNewcart  }) => {
+    const [purchased ,setPurchased] = useState(false)
+
+    const handleBtn=()=>{
+        setPurchased(!purchased)
+        setCardCount(cardCount+1);
+        setNewcart([...newcart, product]);
+        
+    }
+
+
+
+  const { name, tag, price, period, icon, description, features } = product;
 
   return (
     <>
       <div className="container">
-        <div className=" card w-96 bg-base-100 shadow-lg mx-auto">
-          <div className="card-body">
-            {badge === "Best Seller" ? (
-              <span className="badge badge-xs badge-warning">{badge}</span>
-            ) : badge === "New" ? (
-              <span className="badge badge-xs badge-success">{badge}</span>
-            ) : (
-              <span className="badge badge-xs bg-violet-600 text-white px-3 py-2 rounded-full text-sm">
-                {badge}
-              </span>
-            )}
-            <div className="flex justify-between">
-              <div className="flex justify-center items-center gap-2">
+        <div className="  card w-96 bg-base-100 shadow-lg mx-auto">
+          <div className="card-body space-y-1">
+            <div className=" flex justify-end">
+              {tag === "Best Seller" ? (
+                <span className="badge badge-xs badge-warning">{tag}</span>
+              ) : tag === "New" ? (
+                <span className="badge badge-xs badge-success">{tag}</span>
+              ) : (
+                <span className="badge badge-xs bg-violet-600 text-white px-3 py-2 rounded-full text-sm">
+                  {tag}
+                </span>
+              )}
+            </div>
+            <div className=" justify-between mt-1">
+              <div className="flex justify-between items-center gap-2">
                 <div className="w-[100] h-[200] rounded-full  flex justify-center items-center">
                   <img className="w-full" src={icon} />
-                  {/* <img src="../src/assets/products/icon/design-tool.png" alt="" /> */}
                 </div>
+
                 <h2 className="text-xl font-bold ">{name}</h2>
               </div>
-              <div className="text-sm">
-                ${price}/{period}
+
+              <div className="text-sm mt-3">
+                <b className="text-2xl">${price}</b>/{period}
               </div>
             </div>
             <p>{description}</p>
@@ -37,10 +52,11 @@ const Card = ({ product }) => {
             </ul>
             <div className="mt-6">
               <button
-                // onClick={() => handleBtn(purchased)}
+                onClick={() => handleBtn()}
+                disabled={purchased}
                 className="btn btn-primary btn-block"
               >
-                by now {/* {purchased ? "Purchased" : "Buy Now"} */}
+                { purchased ? "purchased" : "Buy Now"}
               </button>
             </div>
           </div>

@@ -1,7 +1,8 @@
 import { use, useState } from "react";
 import Card from "./Card";
+import Cart from "./Cart";
 
-const Productcart = ({ productPromise }) => {
+const Productcart = ({ productPromise,  setCardCount,cardCount,newcart,setNewcart }) => {
   const products = use(productPromise);
   console.log(products);
   const [click, setClick] = useState(true);
@@ -24,29 +25,44 @@ const Productcart = ({ productPromise }) => {
               className={`px-6 py-2.5 rounded-full font-medium cursor-pointer transition ${
                 click
                   ? "bg-gradient-to-r from-[#4F39F6] to-[#9810FA] text-white shadow"
-                  : "text-gray-700"
+                  : "text-gray-700 btn"
               }`}
             >
-              Products ({products.length})
+              Products
             </button>
             <button
               onClick={() => setClick(false)}
               className={`px-6 py-2.5 rounded-full font-medium cursor-pointer transition ${
                 !click
                   ? "bg-gradient-to-r from-[#4F39F6] to-[#9810FA] text-white shadow"
-                  : "text-gray-700"
+                  : "text-gray-700 btn"
               }`}
             >
-              Cart (0)
+              Cart ({newcart.length})
             </button>
           </div>
         </div>
 
-        <div className=" m-5 container mx-auto mt-7 grid  grid-cols-1  md:grid-cols-2 xl:grid-cols-3  gap-4">
-          {products.map((product) => (
-            <Card product={product} key={product.id}></Card>
-          ))}
-        </div>
+        {click ? (
+          <div className="m-5 container mx-auto mt-7 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+            {products.map((product) => (
+              <Card
+                product={product}
+                key={product.id}
+                cardCount={cardCount}
+                setCardCount={setCardCount}
+                setNewcart={setNewcart}
+                newcart={newcart}
+              />
+            ))}
+          </div>
+        ) : (
+          <Cart
+            newcart={newcart}
+            setNewcart={setNewcart}
+            setCardCount={setCardCount}
+          />
+        )}
       </div>
     </>
   );
