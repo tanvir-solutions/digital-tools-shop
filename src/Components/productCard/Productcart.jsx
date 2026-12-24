@@ -1,8 +1,10 @@
-import { use } from "react";
+import { use, useState } from "react";
+import Card from "./Card";
 
 const Productcart = ({ productPromise }) => {
   const products = use(productPromise);
   console.log(products);
+  const [click, setClick] = useState(true);
 
   return (
     <>
@@ -17,21 +19,34 @@ const Productcart = ({ productPromise }) => {
             designed <br /> to boost your productivity and creativity.
           </p>
           <div className="flex rounded-full justify-center items-center">
-            <button className="bg-gradient-to-r from-[#4F39F6] to-[#9810FA] text-white px-6 py-3 rounded-full font-medium cursor-pointer  ">
-              Products
+            <button
+              onClick={() => setClick(true)}
+              className={`px-6 py-2.5 rounded-full font-medium cursor-pointer transition ${
+                click
+                  ? "bg-gradient-to-r from-[#4F39F6] to-[#9810FA] text-white shadow"
+                  : "text-gray-700"
+              }`}
+            >
+              Products ({products.length})
             </button>
-            <button className="bg-gradient-to-r from-[#4F39F6] to-[#9810FA] text-white px-6 py-3 rounded-full font-medium cursor-pointer ">
+            <button
+              onClick={() => setClick(false)}
+              className={`px-6 py-2.5 rounded-full font-medium cursor-pointer transition ${
+                !click
+                  ? "bg-gradient-to-r from-[#4F39F6] to-[#9810FA] text-white shadow"
+                  : "text-gray-700"
+              }`}
+            >
               Cart (0)
             </button>
           </div>
         </div>
 
-
-
-
-
-
-
+        <div className=" m-5 container mx-auto mt-7 grid  grid-cols-1  md:grid-cols-2 xl:grid-cols-3  gap-4">
+          {products.map((product) => (
+            <Card product={product} key={product.id}></Card>
+          ))}
+        </div>
       </div>
     </>
   );
