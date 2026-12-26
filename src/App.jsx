@@ -3,17 +3,24 @@ import Navbar from "./Components/NavBar/Navbar";
 import Banner from "./Components/HeroBanner/Banner";
 import Stats from "./Components/Status/Status";
 import Productcart from "./Components/productCard/Productcart";
+import Getstart from "./Components/getstare/Getstart";
 
 const fetchProduct = async () => {
-  const res = await fetch("./public/products.json");
+  const res = await fetch("./products.json");
   return res.json();
 };
+const productPromise = fetchProduct();
+
+const fetchGetStarted = async () => {
+  const res = await fetch("./getStarted.json");
+  return res.json();
+};
+const getStartedPromise = fetchGetStarted();
 
 function App() {
-  const productPromise = fetchProduct();
-    const [cardCount, setCardCount] = useState(0);
-    const [newcart,setNewcart] = useState([]);
-    
+  const [cardCount, setCardCount] = useState(0);
+  const [newcart, setNewcart] = useState([]);
+
   return (
     <>
       <div>
@@ -30,11 +37,17 @@ function App() {
               </div>
             }
           >
-            <Productcart productPromise={productPromise} cardCount={cardCount} setCardCount={setCardCount} newcart={newcart} setNewcart={setNewcart}></Productcart>
+            <Productcart
+              productPromise={productPromise}
+              cardCount={cardCount}
+              setCardCount={setCardCount}
+              newcart={newcart}
+              setNewcart={setNewcart}
+            ></Productcart>
           </Suspense>
-
-
-
+            <Suspense fallback={<span className="loading loading-bars loading-xl"></span>}>
+            <Getstart getStartedPromise={getStartedPromise} />
+            </Suspense>
         </main>
       </div>
     </>

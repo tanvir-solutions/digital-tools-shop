@@ -61,6 +61,7 @@ const Productcart = ({ productPromise,  setCardCount,cardCount,newcart,setNewcar
             newcart={newcart}
             setNewcart={setNewcart}
             setCardCount={setCardCount}
+            cardCount={cardCount}
           />
         )}
       </div>
