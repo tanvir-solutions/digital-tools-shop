@@ -1,11 +1,12 @@
-import {  useState } from "react";
+
 import Features from "../features/Features";
 
 const Card = ({ product, setCardCount,cardCount,newcart,setNewcart  }) => {
-    const [purchased ,setPurchased] = useState(false)
-
+   
+    const isAdded = newcart.some((item) => item.id === product.id);
     const handleBtn=()=>{
-        setPurchased(!purchased)
+        if (isAdded) return;
+        
         setCardCount(cardCount+1);
         setNewcart([...newcart, product]);
         
@@ -53,10 +54,10 @@ const Card = ({ product, setCardCount,cardCount,newcart,setNewcart  }) => {
             <div className="mt-6">
               <button
                 onClick={() => handleBtn()}
-                disabled={purchased}
+                disabled={isAdded}
                 className="btn btn-primary btn-block"
               >
-                { purchased ? "purchased" : "Buy Now"}
+                { isAdded ? "purchased" : "Buy Now"}
               </button>
             </div>
           </div>
