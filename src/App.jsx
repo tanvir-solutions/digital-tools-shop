@@ -4,6 +4,7 @@ import Banner from "./Components/HeroBanner/Banner";
 import Stats from "./Components/Status/Status";
 import Productcart from "./Components/productCard/Productcart";
 import Getstart from "./Components/getstare/Getstart";
+import Prisingcart from "./Components/prisingcart/Prisingcart";
 
 const fetchProduct = async () => {
   const res = await fetch("./products.json");
@@ -16,6 +17,13 @@ const fetchGetStarted = async () => {
   return res.json();
 };
 const getStartedPromise = fetchGetStarted();
+
+const prisingCart =async()=>{
+  const res =await fetch("./simplePrising.json")
+  return res.json();
+}
+const prisingPromise = prisingCart();
+
 
 function App() {
   const [cardCount, setCardCount] = useState(0);
@@ -48,6 +56,13 @@ function App() {
             <Suspense fallback={<span className="loading loading-bars loading-xl"></span>}>
             <Getstart getStartedPromise={getStartedPromise} />
             </Suspense>
+
+            <Suspense fallback={<div className=" mt-5 flex justify-center items-center">
+                <span className="loading loading-bars loading-xl"></span>
+              </div>} >
+              <Prisingcart prisingPromise={prisingPromise}></Prisingcart>
+            </Suspense>
+
         </main>
       </div>
     </>
