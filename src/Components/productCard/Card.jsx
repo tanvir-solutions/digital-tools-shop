@@ -1,7 +1,7 @@
 
 import Features from "../features/Features";
 
-const Card = ({ product, setCardCount,cardCount,newcart,setNewcart  }) => {
+const Card = ({ product, cardCount,setCardCount,newcart,setNewcart  }) => {
    
     const isAdded = newcart.some((item) => item.id === product.id);
     const handleBtn=()=>{
