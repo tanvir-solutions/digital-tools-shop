@@ -2,7 +2,7 @@
 
 const Workflow = () => {
     return (
-        <div className="w-full bg-gradient-to-r from-[#4F39F6] to-[#9810FA] text-white py-6 mt-10">
+        <div className="text-wrap w-full bg-gradient-to-r from-[#4F39F6] to-[#9810FA] text-white py-6 mt-10">
             <div className="container mx-auto space-y-3 ">
                 <h2 className="text-2xl font-bold pt-15 text-center">Ready to Transform Your Workflow?</h2>
                 <p className="text-center"> Join thousands of professionals who are already using Digitools to work smarter.Start your free trial today.</p>
