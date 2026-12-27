@@ -5,6 +5,7 @@ import Stats from "./Components/Status/Status";
 import Productcart from "./Components/productCard/Productcart";
 import Getstart from "./Components/getstare/Getstart";
 import Prisingcart from "./Components/prisingcart/Prisingcart";
+import Workflow from "./Components/Workflow/Workflow";
 
 const fetchProduct = async () => {
   const res = await fetch("./products.json");
@@ -62,7 +63,7 @@ function App() {
               </div>} >
               <Prisingcart prisingPromise={prisingPromise}></Prisingcart>
             </Suspense>
-
+            <Workflow></Workflow>
         </main>
       </div>
     </>

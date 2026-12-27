@@ -7,11 +7,11 @@ const Prising = ({pCards}) => {
   //   console.log(pCards);
   return (
     <div
-      className={`card w-96 shadow-sm flex flex-col ${badge ? " bg-violet-400 text-white " : "bg-base-100"}`}
+      className={`card w-96 shadow-sm flex flex-col ${badge ? "text-white bg-gradient-to-r from-[#4F39F6] to-[#9810FA]" : "bg-base-100"}`}
     >
       <div className="card-body flex flex-col">
         {badge && (
-          <span className="badge badge-xs badge-warning mx-auto">{badge}</span>
+          <span className="relative -mt-8 badge badge-xs badge-warning mx-auto">{badge}</span>
         )}
         <div className="flex justify-between">
           <h2 className="text-3xl font-bold">{title}</h2>
