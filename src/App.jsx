@@ -6,6 +6,7 @@ import Productcart from "./Components/productCard/Productcart";
 import Getstart from "./Components/getstare/Getstart";
 import Prisingcart from "./Components/prisingcart/Prisingcart";
 import Workflow from "./Components/Workflow/Workflow";
+import Footer from "./Components/Footar/Footer";
 
 const fetchProduct = async () => {
   const res = await fetch("./products.json");
@@ -65,6 +66,7 @@ function App() {
             </Suspense>
             <Workflow></Workflow>
         </main>
+        <Footer></Footer>
       </div>
     </>
   );
